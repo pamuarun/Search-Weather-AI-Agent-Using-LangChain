@@ -1,104 +1,130 @@
-# Langchain Agent
+# 🤖 Groq-Powered LangChain Agent
 
-A minimal LangChain-based agent project built for experimentation and learning. This repository demonstrates how to set up a Python environment, install dependencies, and run a simple agent-driven application using environment-based API keys.
+A small agent project that combines Groq-hosted language models with web search and current weather tools. It includes an interactive Streamlit app, a command-line example, and a Jupyter notebook for experiments.
 
-## Features
+## ✨ Features
 
-- Simple LangChain agent scaffold
-- Environment variable support via `.env`
-- Example app entrypoints: `app.py`, `main.py`
-- Notebook research work in `research/agent_demo.ipynb`
+- 💬 Ask questions through a Streamlit interface.
+- 🔎 Search the web with Tavily.
+- 🌦️ Retrieve current conditions with Weatherstack.
+- 🧰 Let a LangChain agent decide when to call the available tools.
+- 🧪 Explore model and tool-calling examples in a notebook.
 
-## Technology
+## 🧱 Project Components
+
+| File | Purpose |
+| --- | --- |
+| [`app.py`](./app.py) | Streamlit assistant with Groq tool calling, web search, and weather lookup. |
+| [`main.py`](./main.py) | Console demo that runs a fixed example using a LangChain Hub ReAct prompt. |
+| [`research/agent_demo.ipynb`](./research/agent_demo.ipynb) | Notebook for trying Groq models, tools, and agent workflows. |
+| [`requirements.txt`](./requirements.txt) | Python dependencies for the project. |
+| [`.gitignore`](./.gitignore) | Excludes local secrets, virtual environments, and generated files. |
+
+## 🛠️ Technology
 
 - Python 3.11
-- LangChain
+- LangChain and `langchain-groq`
 - Groq API
-- dotenv for environment configuration
+- Tavily Search API
+- Weatherstack API
+- Streamlit
+- `python-dotenv`
 
-## Architecture
 
-This repository is organized as a small Python agent project:
-
-- `app.py` - Primary application script for launching the agent logic.
-- `main.py` - Secondary entrypoint, typically used for testing or demo execution.
-- `requirements.txt` - Python dependencies required to run the project.
-- `.env` - Local environment variables containing API keys.
-- `research/agent_demo.ipynb` - Jupyter notebook for experimentation and development notes.
-
-The application follows a simple architecture:
-
-1. Load configuration from `.env`.
-2. Initialize the agent and language model client.
-3. Execute the agent workflow through `app.py` or `main.py`.
-
-## Getting Started
-
-### Prerequisites
+## ✅ Prerequisites
 
 - Python 3.11
-- `conda` or any Python virtual environment manager
+- API keys for Groq, Tavily, and Weatherstack
 
-### Installation
+The Streamlit app checks for all three keys when it starts.
 
-```bash
-conda create -n langagent python=3.11 -y
-conda activate langagent
-pip install -r requirements.txt
+## 🚀 Installation
+
+From the project directory, create and activate a virtual environment:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-### Configuration
+On macOS or Linux, activate the environment with:
 
-Create a `.env` file at the repository root and add your API keys:
+```bash
+source .venv/bin/activate
+```
+
+## 🔐 Configuration
+
+Create a `.env` file in the project root and add your keys:
 
 ```dotenv
-GROQ_API_KEY="your-groq-api-key"
-TAVILY_API_KEY="your-tavily-api-key"
-WEATHERSTACK_API_KEY="your-weatherstack-api-key"
+GROQ_API_KEY=your-groq-api-key
+TAVILY_API_KEY=your-tavily-api-key
+WEATHERSTACK_API_KEY=your-weatherstack-api-key
 ```
 
-Get a Groq API key from the [Groq Console](https://console.groq.com/keys).
-Do not commit your `.env` file or secret keys to source control.
+Get keys from the [Groq Console](https://console.groq.com/keys), [Tavily](https://app.tavily.com/), and [Weatherstack](https://weatherstack.com/).
 
-### Run the Project
+Keep `.env` private. It is ignored by Git; never paste real keys into source files, notebooks, screenshots, or commits.
 
-Use one of the Python entrypoints:
+## ▶️ Run the Project
+
+### Streamlit app
 
 ```bash
-python app.py
+streamlit run app.py
 ```
 
-or
+Enter a question in the browser, such as:
+
+> Find the capital of India and its current weather.
+
+### Command-line demo
 
 ```bash
 python main.py
 ```
 
-### Notebook Exploration
+This runs the example query defined in `main.py` and prints the final answer in the terminal.
 
-Open the research notebook for additional agent demos and experiments:
+### Jupyter notebook
+
+If Jupyter is not already installed in your environment, install it with `python -m pip install jupyter`, then launch:
 
 ```bash
 jupyter notebook research/agent_demo.ipynb
 ```
 
-## Project Structure
+Run the notebook cells from top to bottom. The notebook uses the same API keys from the root `.env` file.
+
+## 🔄 How It Works
+
+1. The application loads API keys from `.env`.
+2. LangChain initializes a Groq chat model.
+3. The model chooses whether to answer directly or call Tavily search or the Weatherstack tool.
+4. Tool results are returned to the model to produce a final response.
+
+## 🩺 Troubleshooting
+
+- **Missing API key:** Check that `.env` is in the project root, that all three variables are spelled correctly, and that each key is valid.
+- **Module not found:** Activate the intended virtual environment and run `python -m pip install -r requirements.txt`.
+- **Model or API error:** Confirm that the configured model is available to your Groq account and that the provider has not changed its model ID or access limits.
+- **Notebook uses a different Python:** Select the virtual environment created above as the notebook kernel.
+
+## 🗂️ Repository Layout
 
 ```text
 .
-├── .env
+├── .env                  # Create locally; contains API keys
+├── .gitignore
 ├── README.md
-├── app.py
-├── main.py
+├── app.py                # Streamlit app
+├── main.py               # CLI demo
 ├── requirements.txt
 └── research/
-    └── agent_demo.ipynb
+    └── agent_demo.ipynb  # Experiments
 ```
 
-## Contribution
 
-Contributions are welcome. If you'd like to improve this repo, open an issue or submit a pull request with enhancements, bug fixes, or documentation improvements.
-
-## License
-
-This project is provided under an open source-friendly license. Add a license file if you want to publish this repository publicly.
