@@ -1,3 +1,16 @@
+# Environment variables
 .env
 research/.env
-langagent
+
+# Python virtual environments
+langagent/
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
